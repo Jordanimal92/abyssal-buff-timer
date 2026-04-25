@@ -1,0 +1,15 @@
+{
+  "appName": "Abyssal Buff Timer",
+  "description": "55 second abyssal magical thread buff timer.",
+  "appUrl": "file:///C:/Users/Jordan/OneDrive/Desktop/abyss_timer.html",
+  "configUrl": "file:///C:/Users/Jordan/OneDrive/Desktop/appconfig.json",
+  "defaultWidth": 280,
+  "defaultHeight": 180,
+  "minWidth": 240,
+  "minHeight": 150,
+  "maxWidth": 500,
+  "maxHeight": 350,
+  "requestHandlers": [],
+  "activators": [],
+  "permissions": "overlay"
+}

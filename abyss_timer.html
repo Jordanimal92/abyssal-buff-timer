@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Abyss Buff Timer</title>
+<style>
+body{
+    background:rgba(10,10,10,0.92);
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    margin:0;
+    padding:10px;
+    width:260px;
+    overflow:hidden;
+}
+h1{
+    font-size:22px;
+    margin:4px 0 8px 0;
+}
+#time{
+    font-size:58px;
+    font-weight:bold;
+    margin:6px 0 10px 0;
+}
+button{
+    font-size:17px;
+    font-weight:bold;
+    padding:8px 12px;
+    margin:4px;
+    border-radius:8px;
+    border:1px solid #777;
+    background:#222;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#333;
+}
+.warning{
+    color:orange;
+}
+.danger{
+    color:red;
+    animation:flash 0.35s infinite alternate;
+}
+@keyframes flash{
+    from { opacity:1; }
+    to { opacity:0.35; }
+}
+.small{
+    font-size:12px;
+    color:#aaa;
+    margin-top:4px;
+}
+</style>
+</head>
+<body>
+
+<h1>Abyssal Buff</h1>
+<div id="time">55</div>
+
+<button onclick="startTimer()">START / RESET</button>
+<button onclick="stopTimer()">STOP</button>
+
+<div class="small">Orange at 10s · Red alarm at 5s</div>
+
+<audio id="alarm">
+<source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+</audio>
+
+<script>
+let duration = 55;
+let timeLeft = duration;
+let timer = null;
+
+function updateDisplay(){
+    const t = document.getElementById("time");
+    t.innerText = timeLeft;
+    t.className = "";
+
+    if(timeLeft <= 10 && timeLeft > 5){
+        t.className = "warning";
+    }
+
+    if(timeLeft <= 5){
+        t.className = "danger";
+    }
+
+    document.title = "Abyss: " + timeLeft + "s";
+}
+
+function startTimer(){
+    clearInterval(timer);
+    timeLeft = duration;
+    updateDisplay();
+
+    timer = setInterval(function(){
+        timeLeft--;
+        updateDisplay();
+
+        if(timeLeft <= 5 && timeLeft > 0){
+            document.getElementById("alarm").currentTime = 0;
+            document.getElementById("alarm").play();
+        }
+
+        if(timeLeft <= 0){
+            clearInterval(timer);
+        }
+    },1000);
+}
+
+function stopTimer(){
+    clearInterval(timer);
+    timeLeft = duration;
+    updateDisplay();
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>
